@@ -1,0 +1,31 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: test-java-1
+  title: "test-java-1"
+  description: test
+  tags:
+    - java
+    - spring-boot
+    - rest-api
+    - backend
+  annotations:
+    github.com/project-slug: testdemorepo/test-java-1
+    backstage.io/techdocs-ref: dir:.
+    backstage.io/ci-cd: https://github.com/testdemorepo/test-java-1/actions
+    backstage.io/kubernetes-id: test-java-1
+    backstage.io/kubernetes-namespace: development
+    prometheus.io/alert: company-prod-alerts
+
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/platform-engineering
+  system: system:default/unisys
+
+  providesApis:
+    - test-java-1-api
+
+  consumesApis: []
+
+  dependsOn: []
